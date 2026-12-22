@@ -44,6 +44,8 @@ tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:#fbf3d8}tbody 
 .lgd{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:.78rem;color:var(--muted)}.lgd i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:6px}
 .cbox h3{font-size:1.2rem;margin-bottom:10px}.cbox label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 5px}.cbox .in{width:100%}.cbox .row{margin-top:14px}
 .who{margin:12px 0 0;padding:0;list-style:none;font-size:.85rem;max-height:160px;overflow:auto}.who li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);animation:rowin .45s cubic-bezier(.2,.8,.2,1) both}.rvc .top2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.rvc .st{color:#f5b301;letter-spacing:2px;font-size:1.05rem}.rvc p{margin:8px 0;white-space:pre-wrap;word-break:break-word;font-size:.93rem}.rvc .ims{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rvc .ims img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.rvc .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sb{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.76rem;font-weight:600}.sb.p{background:#ffd96b;color:#143a37}.sb.a{background:var(--soft);color:var(--teal2)}.sb.h{background:#ffe0e5;color:#a8324a}
 .badge-demo{font-size:.75rem;background:#fff3cf;border:1px dashed #d9b64a;border-radius:99px;padding:4px 12px}
 </style></head><body>
 <section id="loginV" hidden><div class="wrap"><div class="panel login">
@@ -58,7 +60,7 @@ tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:#fbf3d8}tbody 
  <div style="display:flex;gap:10px;align-items:center"><span class="badge-demo" id="demoB" hidden>Mode demo</span><span id="who" style="font-size:.85rem;color:var(--muted)"></span><button class="btn ghost sm" id="out">Keluar</button></div></div></header>
 <main class="wrap" style="padding-bottom:60px">
  <div class="notice" id="demoN" hidden style="margin-top:22px"></div>
- <div class="tabs" id="tabs"><button class="tab on" data-t="reg">Pendaftaran</button><button class="tab" data-t="cal">Kalender Ketersediaan</button></div>
+ <div class="tabs" id="tabs"><button class="tab on" data-t="reg">Pendaftaran</button><button class="tab" data-t="cal">Kalender Ketersediaan</button><button class="tab" data-t="rev">Ulasan<span id="revBadge" hidden style="margin-left:7px;background:#ffd96b;color:#143a37;border-radius:99px;padding:1px 8px;font-size:.74rem;font-weight:700"></span></button></div>
 <div id="tabReg"><h1 style="font-size:2rem;margin-top:26px">Data Pendaftaran</h1>
  <div class="stats"><div class="stat"><small>Total</small><b id="s0">0</b></div><div class="stat"><small>Dalam Negeri</small><b id="s1">0</b></div><div class="stat"><small>Luar Negeri</small><b id="s2">0</b></div><div class="stat"><small>Hari ini</small><b id="s3">0</b></div></div>
  <div class="bar">
@@ -73,6 +75,9 @@ tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:#fbf3d8}tbody 
  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="empty" id="em0" hidden>Belum ada data yang cocok.</div></div>
  <div class="pg"><span id="info"></span><span><button class="btn ghost sm" id="pv">←</button> <b id="pn" style="margin:0 8px"></b> <button class="btn ghost sm" id="nx">→</button></span></div>
 </div>
+<div id="tabRev" hidden><h1 style="font-size:2rem;margin-top:26px">Ulasan Pelanggan</h1><p style="color:var(--muted);margin:6px 0 0">Ulasan baru berstatus <b>Menunggu</b> dan baru tampil di homepage setelah kamu menyetujuinya. Cek foto bukti dan kode pendaftaran sebelum menyetujui.</p>
+ <div class="bar" style="margin-top:18px"><select class="in" id="revF"><option value="pending">Menunggu persetujuan</option><option value="approved">Tampil di homepage</option><option value="hidden">Disembunyikan</option><option value="">Semua</option></select><span class="sp"></span><button class="btn ghost sm" id="revRf">↻ Muat ulang</button></div>
+ <div id="revList" style="display:grid;gap:14px"></div></div>
 <div id="tabCal" hidden><h1 style="font-size:2rem;margin-top:26px">Kalender Ketersediaan</h1><p style="color:var(--muted);margin:6px 0 0">Klik tanggal untuk memilih (Shift+klik untuk rentang), lalu tandai tersedia atau tidak tersedia. Pelanggan langsung melihat perubahannya di form pendaftaran.</p>
  <div class="cgrid"><div class="cbox"><div class="calh"><button id="cPrev" aria-label="Bulan sebelumnya">‹</button><b id="cTitle"></b><button id="cNext" aria-label="Bulan berikutnya">›</button></div><div class="calw"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="calg" id="cGrid"></div>
   <div class="lgd"><span><i style="background:#f1faf7;border:1px solid var(--line)"></i>Tersedia</span><span><i style="background:repeating-linear-gradient(135deg,#fde8ec,#fde8ec 3px,#fbd3db 3px,#fbd3db 6px)"></i>Tidak tersedia</span><span><i style="background:var(--teal)"></i>Dipilih</span><span><i style="background:#ffd96b"></i>Jumlah pendaftar di tanggal itu</span></div></div>
@@ -125,7 +130,7 @@ $('out').onclick=async()=>{if(sb)await sb.auth.signOut();location.reload()};
 async function load(){
  if(demo){rows=JSON.parse(localStorage.getItem('ps_demo_regs')||'[]')}
  else{const {data,error}=await sb.from('registrations').select('*').order('created_at',{ascending:false}).limit(5000);if(error){toast('Gagal memuat data: '+error.message);return}rows=data||[]}
- buildCols();apply();loadBlocked()}
+ buildCols();apply();loadBlocked();loadReviews()}
 $('rf').onclick=()=>load().then(()=>toast('Data dimuat ulang'));
 /* ---------- filter / table ---------- */
 function apply(){const q=$('q').value.trim().toLowerCase(),fd=$('fd').value,a=$('d1').value,b=$('d2').value;
@@ -204,7 +209,7 @@ async function setFree(days){if(!days.length)return false;
  await loadBlocked();return true}
 $('cBlock').onclick=async()=>{if(!sel.size){toast('Pilih tanggal dulu.');return}const n=sel.size;if(await setBlocked([...sel],$('cNote').value.trim())){toast(n+' tanggal ditandai tidak tersedia');sel.clear();$('cNote').value='';renderCal()}};
 $('cFree').onclick=async()=>{if(!sel.size){toast('Pilih tanggal dulu.');return}const n=sel.size;if(await setFree([...sel])){toast(n+' tanggal ditandai tersedia');sel.clear();renderCal()}};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('tabReg').hidden=b.dataset.t!=='reg';$('tabCal').hidden=b.dataset.t!=='cal';if(b.dataset.t==='cal')renderCal()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('tabReg').hidden=b.dataset.t!=='reg';$('tabCal').hidden=b.dataset.t!=='cal';$('tabRev').hidden=b.dataset.t!=='rev';if(b.dataset.t==='rev')loadReviews();if(b.dataset.t==='cal')renderCal()});
 /* ---------- customer confirmation (PDF / PNG / WhatsApp) ---------- */
 const PRICES={domestic:[115,220,325,425,525,640,750],international:[150,275,375,475,575,675,750]},DEPOSIT=1000000;
 const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
@@ -220,7 +225,7 @@ function voucherHTML(r){const a=r.answers||{},intl=r.rental_destination==='inter
  if(c){money=row('Biaya sewa ('+c.n+' hari)',rp(c.total))+(c.full?row('Rincian',(c.full>1?c.full+'× ':'')+'7 hari ('+rp(c.full*c.p7)+')'+(c.rem?' + '+c.rem+' hari ('+rp(c.pr)+')':'')):'')+row('DP minimal 50% (tanda jadi)',rp(c.dp))+row('Sisa pelunasan',rp(c.total-c.dp))+(intl?row('Security deposit (wajib, di luar biaya sewa)',rp(DEPOSIT))+row('Total dibayar sebelum unit diserahkan',rp(c.total+DEPOSIT)):'')}
 
  else money='<div style="padding:10px 0;font-size:13px;color:#55726f">Biaya akan dikonfirmasi oleh owner.</div>';
- const prep=(intl?['Siapkan 2 identitas asli fisik (KTP/KTM/SIM) sebagai jaminan, tanpa menahan dokumen perjalanan.','DP minimal 50% sebagai tanda jadi. Pelunasan sewa dan security deposit Rp1.000.000 wajib selesai sebelum unit diserahkan.','Patuhi peraturan penerbangan, kepabeanan, dan ketentuan negara tujuan.']:['Siapkan 2 identitas asli fisik (KTP/KTM/SIM) sebagai jaminan.','DP minimal 50% sebagai tanda jadi. Pelunasan sebelum atau saat unit diterima.']).concat(['Pengembalian paling lambat pukul 23.00 (11:00 PM) pada tanggal selesai sewa.']);
+ const prep=(intl?['Siapkan 2 identitas asli fisik (KTP/KTM/SIM) sebagai jaminan, tanpa menahan dokumen perjalanan.','DP minimal 50% sebagai tanda jadi. Pelunasan sewa dan security deposit Rp1.000.000 wajib selesai sebelum unit diserahkan.','Patuhi peraturan penerbangan, kepabeanan, dan ketentuan negara tujuan.']:['Siapkan 2 identitas asli fisik (KTP/KTM/SIM) sebagai jaminan.','DP minimal 50% sebagai tanda jadi. Pelunasan sebelum atau saat unit diterima.']).concat(['Pengambilan unit pukul 09.00 - 16.00 pada tanggal mulai sewa (hari pengambilan sudah dihitung sebagai hari pertama).','Pengembalian paling lambat pukul 23.00 (11:00 PM) pada tanggal selesai sewa.']);
  return `<div style="width:794px;box-sizing:border-box;background:#fdf8ea;padding:28px;font-family:Inter,Arial,Helvetica,sans-serif;color:#143a37">
  <div style="background:linear-gradient(135deg,#0e9c8c,#087a6e);border-radius:22px;padding:22px 26px;display:flex;align-items:center;gap:18px;color:#fff">
   <img src="logo.png" style="width:78px;height:78px;border-radius:50%;background:#fff;flex:none" alt="">
@@ -266,6 +271,27 @@ function editPersonal(r){
   if(demo){const all=JSON.parse(localStorage.getItem('ps_demo_regs')||'[]'),i=all.findIndex(x=>String(x.id)===String(r.id));if(i>=0)Object.assign(all[i],v,{answers});localStorage.setItem('ps_demo_regs',JSON.stringify(all))}
   else{const {data,error}=await sb.from('registrations').update(Object.assign({},v,{answers})).eq('id',r.id).select();if(error||!data||!data.length){toast('Gagal menyimpan: '+(error?error.message:'tidak ada izin mengubah data'));$('esave').disabled=false;$('esave').textContent='Simpan perubahan';return}}
   await load();detail(String(r.id));toast('Data pribadi berhasil diperbarui')}}
+/* ---------- reviews moderation ---------- */
+let revs=[];const BUCKET='review-images',RPATH=/^reviews\/\d{4}\/\d{2}\/[a-f0-9-]{36}\.(jpg|png|webp)$/;
+const revImg=p=>/^data:image\//.test(p)?(demo?p:''):((!demo&&RPATH.test(p))?cfg.url+'/storage/v1/object/public/'+BUCKET+'/'+p:'');
+async function loadReviews(){
+ if(demo){revs=JSON.parse(localStorage.getItem('ps_demo_reviews')||'[]')}
+ else{const {data,error}=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(1000);if(error){$('revList').innerHTML='<div class="empty" style="text-align:left">Gagal memuat ulasan: '+esc(error.message)+' (sudah menjalankan reviews.sql?)</div>';return}revs=data||[]}
+ const n=revs.filter(r=>r.status==='pending').length;$('revBadge').hidden=!n;$('revBadge').textContent=n;renderRevs()}
+function renderRevs(){const f=$('revF').value,arr=revs.filter(r=>!f||r.status===f);
+ $('revList').innerHTML=arr.length?arr.map((r,i)=>{const ims=(r.images||[]).map(revImg).filter(Boolean);const sc={pending:['p','Menunggu'],approved:['a','Tampil'],hidden:['h','Disembunyikan']}[r.status]||['p',r.status];
+  return `<div class="rvc" style="animation-delay:${i*40}ms"><div class="top2"><b>${esc(r.name)}</b><span class="st">${'★'.repeat(r.rating)}<span style="color:#e3d9bf">${'★'.repeat(5-r.rating)}</span></span><span class="sb ${sc[0]}">${sc[1]}</span><small style="color:var(--muted)">${esc(fmt(r.created_at))}${r.reg_code?' · Kode: '+esc(r.reg_code):''}</small></div><p>${esc(r.comment)}</p>${ims.length?'<div class="ims">'+ims.map(s=>`<a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" alt="Foto bukti" loading="lazy"></a>`).join('')+'</div>':''}
+  <div class="act">${r.status!=='approved'?`<button class="btn primary sm" data-rv="approved" data-id="${esc(r.id)}">✓ Setujui & tampilkan</button>`:''}${r.status!=='hidden'?`<button class="btn ghost sm" data-rv="hidden" data-id="${esc(r.id)}">Sembunyikan</button>`:''}${r.status==='hidden'?`<button class="btn ghost sm" data-rv="pending" data-id="${esc(r.id)}">Kembalikan ke menunggu</button>`:''}<span class="sp"></span><button class="btn danger sm" data-rv="del" data-id="${esc(r.id)}">Hapus</button></div></div>`}).join(''):'<div class="empty">Tidak ada ulasan di kategori ini.</div>'}
+$('revF').addEventListener('change',renderRevs);$('revRf').onclick=()=>loadReviews().then(()=>toast('Ulasan dimuat ulang'));
+$('revList').addEventListener('click',async e=>{const b=e.target.closest('[data-rv]');if(!b)return;const id=b.dataset.id,act=b.dataset.rv,r=revs.find(x=>String(x.id)===id);if(!r)return;
+ if(act==='del'){if(!confirm('Hapus ulasan dari '+r.name+'? Foto buktinya ikut dihapus. Tindakan ini tidak bisa dibatalkan.'))return;
+  if(demo){localStorage.setItem('ps_demo_reviews',JSON.stringify(revs.filter(x=>x!==r)))}
+  else{const paths=(r.images||[]).filter(p=>RPATH.test(p));const {data,error}=await sb.from('reviews').delete().eq('id',r.id).select();if(error||!data||!data.length){toast('Gagal menghapus ulasan.');return}if(paths.length)sb.storage.from(BUCKET).remove(paths)}
+  toast('Ulasan dihapus')}
+ else{if(demo){const a=JSON.parse(localStorage.getItem('ps_demo_reviews')||'[]'),x=a.find(y=>String(y.id)===id);if(x)x.status=act;localStorage.setItem('ps_demo_reviews',JSON.stringify(a))}
+  else{const {data,error}=await sb.from('reviews').update({status:act}).eq('id',r.id).select();if(error||!data||!data.length){toast('Gagal mengubah status: '+(error?error.message:'tidak ada izin'));return}}
+  toast(act==='approved'?'Ulasan ditampilkan di homepage':act==='hidden'?'Ulasan disembunyikan':'Ulasan dikembalikan ke menunggu')}
+ loadReviews()});
 boot();
 })();
 </script></body></html>
